@@ -1,0 +1,21 @@
+{
+  "name": "sanskrit-sopana",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Learn Sanskrit in Devanagari, step by step (A1–C2).",
+  "scripts": {
+    "build": "node scripts/build-web.js",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "serve": "python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3"
+  }
+}

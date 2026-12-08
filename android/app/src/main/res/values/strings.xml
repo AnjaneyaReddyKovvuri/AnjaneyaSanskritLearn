@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sanskrit Sopāna</string>
+    <string name="title_activity_main">Sanskrit Sopāna</string>
+    <string name="package_name">app.sopana.sanskrit</string>
+    <string name="custom_url_scheme">app.sopana.sanskrit</string>
+</resources>

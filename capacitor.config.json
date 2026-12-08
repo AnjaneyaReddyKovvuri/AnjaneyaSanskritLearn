@@ -1,0 +1,6 @@
+{
+  "appId": "app.sopana.sanskrit",
+  "appName": "Sanskrit Sopāna",
+  "webDir": "www",
+  "android": { "backgroundColor": "#ffffff" }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#f3b322"/>
+  <rect y="392" width="512" height="120" fill="#e29c0c"/>
+  <g fill="#9e1c24">
+    <rect x="96"  y="332" width="80" height="80"/>
+    <rect x="176" y="282" width="80" height="130"/>
+    <rect x="256" y="232" width="80" height="180"/>
+    <rect x="336" y="182" width="80" height="230"/>
+  </g>
+  <g fill="#ffffff" opacity=".35">
+    <rect x="96" y="332" width="80" height="10"/><rect x="176" y="282" width="80" height="10"/>
+    <rect x="256" y="232" width="80" height="10"/><rect x="336" y="182" width="80" height="10"/>
+  </g>
+  <g fill="#000" opacity=".14">
+    <rect x="166" y="342" width="10" height="70"/><rect x="246" y="292" width="10" height="120"/>
+    <rect x="326" y="242" width="10" height="170"/><rect x="406" y="192" width="10" height="220"/>
+  </g>
+  <ellipse cx="376" cy="168" rx="30" ry="11" fill="#2a1a08"/>
+  <path d="M346 168 q30 26 60 0z" fill="#2a1a08"/>
+  <path d="M376 96 q20 30 0 56 q-20 -26 0 -56z" fill="#fff3b0" stroke="#e07b00" stroke-width="4"/>
+</svg>

@@ -74,7 +74,10 @@ function currentLevel() {
 let SEL = (LEVELS.find(l => l.id === S.opt.sel) || currentLevel()).id;
 
 /* ---------- speech ---------- */
-const TTS = 'speechSynthesis' in window;
+const CAP = window.Capacitor;
+const NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+const NTTS = NATIVE && CAP.Plugins && CAP.Plugins.TextToSpeech;   // Android app: use the system text-to-speech
+const TTS = !NTTS && 'speechSynthesis' in window;
 let VOICES = [];
 function loadVoices() { try { VOICES = TTS ? speechSynthesis.getVoices() || [] : []; } catch (e) { VOICES = []; } }
 function voice() {
@@ -83,6 +86,12 @@ function voice() {
 }
 let hinted = false;
 function say(t) {
+  if (NTTS) {
+    const text = String(t).replace(/[।॥ऽ]/g, ' ');
+    NTTS.stop().catch(() => { }).then(() => NTTS.speak({ text, lang: 'hi-IN', rate: S.opt.rate }))
+      .catch(() => { if (!hinted) { hinted = true; toast('Install Hindi voice data in Android Settings → Text‑to‑speech.'); } });
+    return;
+  }
   if (!TTS) { toast('This browser cannot speak. Read the romanization instead.'); return; }
   try {
     speechSynthesis.cancel();
@@ -94,7 +103,7 @@ function say(t) {
     speechSynthesis.speak(u);
   } catch (e) { toast('Audio could not play.'); }
 }
-const canListen = () => TTS && !!voice();
+const canListen = () => !!NTTS || (TTS && !!voice());
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const spk = t => `<button class="spk" data-say="${esc(t)}" aria-label="Listen">${SPK}</button>`;
 
@@ -477,9 +486,9 @@ function renderProgress() {
       <label class="opt2"><input type="checkbox" id="oUn" ${S.opt.unlock ? 'checked' : ''}> Unlock all lessons and levels</label>
       <label for="oRate" style="display:block;margin-top:12px">Speaking speed: <b id="rateV">${S.opt.rate.toFixed(1)}×</b></label>
       <input type="range" id="oRate" min="0.5" max="1.2" step="0.1" value="${S.opt.rate}">
-      <label for="oVoice" style="display:block;margin-top:12px">Voice</label>
+      ${NTTS ? `<p class="mute" style="font-size:14px">Audio uses Android’s text‑to‑speech in Hindi. If you hear nothing, open Android Settings → Text‑to‑speech and install Hindi voice data.</p>` : `<label for="oVoice" style="display:block;margin-top:12px">Voice</label>
       <select id="oVoice"><option value="">Automatic (Sanskrit, else Hindi)</option>${vs.map(v => `<option value="${esc(v.name)}" ${v.name === S.opt.voice ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>
-      <p class="mute" style="font-size:14px">Audio uses your device’s voices. A Hindi voice reads Devanagari well but drops some final vowels; trust the written pronunciation notes. ${TTS ? (voice() ? '' : '<b>No Hindi or Sanskrit voice was found on this device.</b>') : '<b>This browser has no speech support.</b>'}</p>
+      <p class="mute" style="font-size:14px">Audio uses your device’s voices. A Hindi voice reads Devanagari well but drops some final vowels; trust the written pronunciation notes. ${TTS ? (voice() ? '' : '<b>No Hindi or Sanskrit voice was found on this device.</b>') : '<b>This browser has no speech support.</b>'}</p>`}
       <button class="btn ghost" data-say="नमस्ते, संस्कृतं पठामः">${SPK} Test voice</button>
     </div>
     <div class="panel"><h3>Back up your progress</h3>
@@ -648,4 +657,7 @@ if (TTS) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged',
 window.addEventListener('hashchange', route);
 applyOpt();
 route();
+if ('serviceWorker' in navigator && !NATIVE && /^https?:$/.test(location.protocol)) {
+  try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { }
+}
 }

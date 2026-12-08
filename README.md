@@ -23,6 +23,22 @@ Progress is kept in the browser (localStorage). Use **Progress → Back up your 
 
 Audio uses the device's speech voices (Sanskrit if present, otherwise Hindi). On Windows add the Hindi voice under Settings → Time & language → Speech; on Android/Chrome, Google Hindi is usually there already.
 
+## Android app
+
+**Install the APK:** download `SanskritSopana.apk` from the repo's Releases page on your phone, open it, and allow "Install unknown apps" for your browser or file manager when asked. Play Protect may warn that the app is from an unknown developer: tap *Install anyway*. Audio uses Android's text‑to‑speech in Hindi; if you hear nothing, open Android Settings → *Text‑to‑speech output* and install Hindi voice data for Speech Services by Google.
+
+**Or install as a web app (PWA):** host the folder on any HTTPS site (e.g. GitHub Pages), open it in Chrome on Android, then menu → *Add to Home screen / Install app*. It works offline after the first visit.
+
+**Rebuild the APK** after changing lessons (needs Node, JDK 21 and the Android SDK):
+
+```
+npm install
+export JAVA_HOME=~/.jdks/jdk-21...   ANDROID_HOME=~/Android/Sdk
+npm run android:apk          # → android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+`npm run build` copies the web files into `www/`; `npx cap sync android` puts them into the Android project. When you change web files, also bump `VERSION` in `sw.js` so installed PWAs refresh. Increase `versionCode` in `android/app/build.gradle` for each APK you hand out, so it installs as an update.
+
 ## How it works
 
 - **Learn**: lessons unlock in order. Each has teaching notes, example sentences, a word list (tap Devanagari to hear it) and a practice quiz. Pass with 70% (★ 70%, ★★ 85%, ★★★ 95%).
@@ -83,4 +99,8 @@ js/app.js         app: routing, lessons, quiz engine, review deck, alphabet, pro
 data/a1.js        A1 content
 data/a2.js        A2 content
 data/upcoming.js  outlines for B1–C2
+fonts/            self-hosted fonts (works offline)
+icons/            app icon (SVG source + PNGs)
+manifest.webmanifest, sw.js   installable web app + offline cache
+capacitor.config.json, android/, assets/   Android app (Capacitor) and its icon/splash sources
 ```
