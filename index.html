@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanskrit Sopāna</title>
+<meta name="claude:search" content="A Sanskrit course for English speakers, taught in Devanagari, with levels A1 to C2 like a European language course. Learners read short illustrated lessons, tap words to hear them, take quizzes, and review vocabulary with spaced-repetition flashcards. Turmeric-yellow pages with a staircase of levels; similar to Duolingo-style language apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#learn"><span class="dv">सोपानम्</span> <span class="bn">Sanskrit Sopāna</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#learn" data-nav="learn">Learn</a>
+    <a href="#review" data-nav="review">Review <b id="dueBadge" class="badge" hidden></b></a>
+    <a href="#alphabet" data-nav="alphabet">Alphabet</a>
+    <a href="#progress" data-nav="progress">Progress</a>
+  </nav>
+</header>
+<main id="view" tabindex="-1"><p class="band">Loading lessons…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/a1.js"></script>
+<script src="data/a2.js"></script>
+<!-- Add new levels here, e.g. <script src="data/b1.js"></script>, before upcoming.js -->
+<script src="data/upcoming.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
